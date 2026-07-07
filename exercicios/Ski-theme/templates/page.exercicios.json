@@ -34,7 +34,7 @@
       "type": "exercicio-filtros",
       "name": "Exercício Filtros Liquid",
       "settings": {
-        "colecao": "hydrogen",
+        "colecao": "violoes",
         "titulo": "Desafio 2.2 - Liquid: Filtros e Condicionais"
       }
     },
@@ -72,9 +72,9 @@
         "image_WDKPxE": {
           "type": "image",
           "settings": {
-            "imagem": "shopify://shop_images/camiseta-ski.jpg",
-            "largura_imagem": 150,
-            "altura_imagem": 150,
+            "imagem": "shopify://shop_images/FS400-yamaha-violao_2fdab9db-fef0-4da3-8890-2e98795157c3.jpg",
+            "largura_imagem": 250,
+            "altura_imagem": 300,
             "alt_imagem": "Imagem do banner",
             "alinhamento_imagem": "right"
           }
@@ -82,12 +82,12 @@
         "button_fjrDNn": {
           "type": "button",
           "settings": {
-            "texto_botao": "Ver Camiseta",
+            "texto_botao": "Ver Violão",
             "link_botao": "shopify://products/camiseta-dev",
             "cor_botao": "#ffffff",
             "cor_texto_botao": "#000000",
             "alinhamento_botao": "right",
-            "estilo_botao": "primary"
+            "estilo_botao": "secondary"
           }
         }
       },
@@ -99,10 +99,10 @@
       ],
       "name": "Hero Banner",
       "settings": {
-        "imagem_fundo": "shopify://shop_images/person-fishing-on-the-beach-is-silhouetted-at-sunset.jpg",
+        "imagem_fundo": "shopify://shop_images/piano2.webp",
         "cor_overlay": "#000000",
         "opacidade_overlay": 60,
-        "altura_minima": 500,
+        "altura_minima": 600,
         "alinhamento": "center"
       }
     }
