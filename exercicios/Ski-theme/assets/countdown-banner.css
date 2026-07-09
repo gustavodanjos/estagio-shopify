@@ -1,0 +1,79 @@
+.countdown-banner {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+  background-color: var(--color-background, #f4f4f4);
+  color: var(--color-foreground, #000);
+}
+
+.countdown-banner__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.5rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.countdown-banner__heading {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: bold;
+}
+
+.countdown-banner__text {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  opacity: 0.8;
+}
+
+.countdown-banner__text p {
+  margin: 0;
+}
+
+.countdown-banner__timer {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+.countdown-banner__time-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.05);
+  padding: 1rem;
+  border-radius: 8px;
+  min-width: 70px;
+}
+
+.countdown-banner__time-number {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: bold;
+  line-height: 1;
+}
+
+.countdown-banner__time-label {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 0.5rem;
+}
+
+.countdown-banner__button {
+  margin-top: 1rem;
+}
+
+/* Tablet and up */
+@media screen and (min-width: 768px) {
+  .countdown-banner {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+  
+  .countdown-banner__time-box {
+    padding: 1.5rem;
+    min-width: 90px;
+  }
+}
