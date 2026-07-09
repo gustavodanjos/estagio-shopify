@@ -1,0 +1,117 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "padding_top": 44,
+        "padding_bottom": 8
+      }
+    },
+    "exercicio_liquid_basico_WANYeF": {
+      "type": "exercicio-liquid-basico",
+      "name": "Exercício Liquid Básico",
+      "settings": {
+        "titulo": "Desafio 2.1 — Primeiros Passos com Liquid",
+        "descricao": "<p>Aqui você encontra os melhores produtos.</p>",
+        "quantidade_produtos": 4,
+        "layout": "grid",
+        "cor_fundo": "#ffffff",
+        "colecao_destaque": "todos-produtos"
+      }
+    },
+    "exercicio_filtros_CnkWgJ": {
+      "type": "exercicio-filtros",
+      "name": "Exercício Filtros Liquid",
+      "settings": {
+        "colecao": "violoes",
+        "titulo": "Desafio 2.2 - Liquid: Filtros e Condicionais"
+      }
+    },
+    "exercicio_product_grid_PK9JAX": {
+      "type": "exercicio-product-grid",
+      "name": "Grade de Produtos",
+      "settings": {
+        "titulo": "Desafio 2.3 - Liquid: Snippet reutilizável",
+        "colecao": "hydrogen",
+        "colunas": 3,
+        "limite": 6,
+        "show_badge": true,
+        "cor_fundo": "#ffffff",
+        "formato": "grid"
+      }
+    },
+    "hero_banner_YPRdiJ": {
+      "type": "hero-banner",
+      "blocks": {
+        "heading_hfHG6q": {
+          "type": "heading",
+          "settings": {
+            "texto_titulo": "Desafio 3.1 — Hero Banner com Blocos Dinâmicos",
+            "tamanho_titulo": "h1",
+            "cor_titulo": "#ffffff"
+          }
+        },
+        "paragraph_7F7wdm": {
+          "type": "paragraph",
+          "settings": {
+            "texto_paragrafo": "<p>Desafio treinamento de shopify para desenvolvimento hero banners com: blocks configuráveis, CSS, entre outros. </p>",
+            "cor_paragrafo": "#ffffff"
+          }
+        },
+        "image_WDKPxE": {
+          "type": "image",
+          "settings": {
+            "imagem": "shopify://shop_images/FS400-yamaha-violao_2fdab9db-fef0-4da3-8890-2e98795157c3.jpg",
+            "largura_imagem": 250,
+            "altura_imagem": 300,
+            "alt_imagem": "Imagem do banner",
+            "alinhamento_imagem": "right"
+          }
+        },
+        "button_fjrDNn": {
+          "type": "button",
+          "settings": {
+            "texto_botao": "Ver Violão",
+            "link_botao": "shopify://products/camiseta-dev",
+            "cor_botao": "#ffffff",
+            "cor_texto_botao": "#000000",
+            "alinhamento_botao": "right",
+            "estilo_botao": "secondary"
+          }
+        }
+      },
+      "block_order": [
+        "heading_hfHG6q",
+        "paragraph_7F7wdm",
+        "image_WDKPxE",
+        "button_fjrDNn"
+      ],
+      "name": "Hero Banner",
+      "settings": {
+        "imagem_fundo": "shopify://shop_images/piano2.webp",
+        "cor_overlay": "#000000",
+        "opacidade_overlay": 60,
+        "altura_minima": 600,
+        "alinhamento": "center"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "exercicio_liquid_basico_WANYeF",
+    "exercicio_filtros_CnkWgJ",
+    "exercicio_product_grid_PK9JAX",
+    "hero_banner_YPRdiJ"
+  ]
+}
