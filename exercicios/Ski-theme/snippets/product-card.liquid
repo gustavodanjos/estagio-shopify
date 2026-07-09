@@ -6,8 +6,6 @@
   - show_badge: exibir badge de promoção (opcional, default: true)
   - image_width: largura da imagem (opcional, default: 400)
 {% endcomment %}
-{% assign largura = image_width | default: 400 %}
-{% assign altura = image_height | default: 300 %}
 <div class="product-card">
   <div class="product-card__image">
     {% assign ratio = product.featured_image.aspect_ratio | default: 1.0 %}
