@@ -235,6 +235,20 @@
         onload="this.media='all'"
       >
     {%- endif -%}
+    <link
+      rel="stylesheet"
+      href="{{ 'product-card.css' | asset_url }}"
+      media="print"
+      onload="this.media='all'"
+    >
+    <link
+      rel="stylesheet"
+      href="{{ 'product-card-list.css' | asset_url }}"
+      media="print"
+      onload="this.media='all'"
+    >
+    <noscript>{{ 'product-card.css' | asset_url | stylesheet_tag }}</noscript>
+    <noscript>{{ 'product-card-list.css' | asset_url | stylesheet_tag }}</noscript>
 
     <script>
       document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
