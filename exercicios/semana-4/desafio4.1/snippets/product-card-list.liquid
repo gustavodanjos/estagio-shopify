@@ -2,13 +2,11 @@
   Snippet: Product Card List (horizontal)
   Uso: {% render 'product-card-list', product: product, show_badge: true %}
 {% endcomment %}
-{% assign largura = image_width | default: 150 %}
-{% assign altura = height | default: 150 %}
 <div class="product-card-list">
   <div class="product-card-list__image">
     {% assign ratio = product.featured_image.aspect_ratio | default: 1.0 %}
-    {% assign img_width = largura | times: 4 %}
-    {% assign render_height = largura | divided_by: ratio | round %}
+    {% assign img_width = 600 %}
+    {% assign render_height = img_width | divided_by: ratio | round %}
     {{ product.featured_image | image_url: width: img_width | image_tag:
       widths: '150, 300, 450, 600',
       sizes: '150px',
