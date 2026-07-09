@@ -3,28 +3,41 @@
   Uso: {% render 'product-card-list', product: product, show_badge: true %}
 {% endcomment %}
 {% assign largura = image_width | default: 150 %}
+{% assign altura = height | default: 150 %}
 <div class="product-card-list">
   <div class="product-card-list__image">
-    <img src="{{ product.featured_image | image_url: width: largura }}" alt="{{ product.title }}" width="{{ largura }}">
+    {% assign ratio = product.featured_image.aspect_ratio | default: 1.0 %}
+    {% assign img_width = largura | times: 4 %}
+    {% assign render_height = largura | divided_by: ratio | round %}
+    {{ product.featured_image | image_url: width: img_width | image_tag:
+      widths: '150, 300, 450, 600',
+      sizes: '150px',
+      alt: product.title,
+      loading: 'lazy',
+      width: img_width,
+      height: render_height
+    }}
   </div>
   <div class="product-card-list__info">
     <h3 class="product-card-list__titulo">
       <a href="{{ product.url }}">{{ product.title }}</a>
     </h3>
-    {% assign cor_option_index = product.options_with_values | where: "name", "Cor" %}
+    {% assign cor_option_index = product.options_with_values | where: 'name', 'Cor' %}
     {% if cor_option_index == blank %}
-      {% assign cor_option_index = product.options_with_values | where: "name", "Color" %}
+      {% assign cor_option_index = product.options_with_values | where: 'name', 'Color' %}
     {% endif %}
     {% if cor_option_index.size > 0 %}
       <div class="product-card__cores">
-        {% assign mapa_cores = "Red:#e63946,Blue:#1d3557,Green:#2a9d8f,Black:#000000,White:#ffffff,Yellow:#ffd60a,Pink:#ff6b9d" | split: "," %}
-        {% for valor in cor_option_index.first.values %}
-          {% assign cor_hex = "#cccccc" %}
+        {% assign mapa_cores = 'Red:#e63946,Blue:#1d3557,Green:#2a9d8f,Black:#000000,White:#ffffff,Yellow:#ffd60a,Pink:#ff6b9d'
+          | split: ','
+        %}
+        {% for valor in cor_option_index.first.values limit: 10 %}
+          {% assign cor_hex = '#cccccc' %}
           {% assign valor_lower = valor | downcase %}
-          {% for par in mapa_cores %}
-            {% assign chave = par | split: ":" | first |  downcase %}
+          {% for par in mapa_cores limit: 1 %}
+            {% assign chave = par | split: ':' | first | downcase %}
             {% if chave == valor_lower %}
-              {% assign cor_hex = par | split: ":" | last %}
+              {% assign cor_hex = par | split: ':' | last %}
             {% endif %}
           {% endfor %}
           <span class="product-card__cor-bolinha" style="background-color: {{ cor_hex }};" title="{{ valor }}"></span>
@@ -36,77 +49,25 @@
         {% assign desconto = product.compare_at_price | minus: product.price %}
         {% assign porcentagem = desconto | times: 100 | divided_by: product.compare_at_price | floor %}
         <span class="product-card-list__badge badge--desconto">{{ porcentagem }}% OFF</span>
-        <span class="product-card-list__preco-original"><s>{{ product.compare_at_price | money }}</s></span>
+        <span class="product-card-list__preco-original">
+          <s>{{ product.compare_at_price | money }}</s>
+        </span>
         <span class="product-card-list__preco-promocional">{{ product.price | money }}</span>
       {% elsif product.available == false %}
         <span class="product-card-list__badge badge--esgotado">Esgotado</span>
       {% else %}
         <span class="product-card-list__preco">{{ product.price | money }}</span>
       {% endif %}
-      {% else %}
-        <span class="product-card-list__preco">{{ product.price | money }}</span>
+    {% else %}
+      <span class="product-card-list__preco">{{ product.price | money }}</span>
     {% endif %}
   </div>
-  <button class="product-card-list__botao" {% if product.available == false %}disabled{% endif %}>
+  <button
+    class="product-card-list__botao"
+    {% if product.available == false %}
+      disabled
+    {% endif %}
+  >
     {% if product.available == false %}Indisponível{% else %}Adicionar ao carrinho{% endif %}
   </button>
 </div>
-
-{% stylesheet %}
-  .product-card-list {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    padding: 12px;
-  }
-  .product-card-list__image img {
-    border-radius: 4px;
-    display: block;
-  }
-  .product-card-list__info {
-    flex: 1;
-  }
-  .product-card-list__botao {
-    background-color: #007bff;
-    color: white;
-    border: none;
-    padding: 8px 16px;
-    border-radius: 4px;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .product-card-list__botao[disabled] {
-    background-color: #ccc;
-    cursor: not-allowed;
-  }
-  .product-card-list__botao:hover:not(:disabled) {
-  background-color: #0056b3;
-}
-  .product-card-list__badge {
-    background-color: #ff4d4d;
-    color: white;
-    padding: 4px 8px;
-    border-radius: 4px;
-    font-size: 0.85em;
-    margin-right: 8px;
-  }
-  
-  .product-card-list__preco-original s {
-    color: #999;
-  }
-  
-  .product-card-list__preco-promocional,
-  .product-card-list__preco {
-    font-weight: bold;
-    font-size: 1.1em;
-  }
-  .product-card-list__cor-bolinha {
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    border: 1px solid #ccc;
-    display: inline-block;
-  }
-{% endstylesheet %}

@@ -14,7 +14,7 @@
   {%- comment -%} Exercício 3: Imagem redimensionada {%- endcomment -%}
   {% if produto.featured_image %}
     <p><strong>Ex3 - Imagem redimensionada(400px):</strong></p>
-    <img src="{{ produto.featured_image | image_url: width: 400 }}" alt="{{ produto.title }}" width="200">
+    <img src="{{ produto.featured_image | image_url: width: 400 }}" alt="{{ produto.title }}" width="200" height="200" loading="lazy">
   {% endif %}
 
   {%- comment -%} Exercício 4: Condicional de promoção {%- endcomment -%}
