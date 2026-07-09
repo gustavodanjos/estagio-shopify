@@ -22,7 +22,6 @@
   margin: 0;
   list-style: none;
   -webkit-overflow-scrolling: touch;
-  /* Hide scrollbar for a cleaner look */
   scrollbar-width: none;
 }
 
@@ -31,7 +30,8 @@
 }
 
 .guitar-shape-guide__item {
-  flex: 0 0 80%; /* Takes up 80% of screen width on mobile */
+  flex: 0 0 85%;
+  max-width: 320px;
   scroll-snap-align: center;
   display: flex;
   flex-direction: column;
@@ -39,13 +39,12 @@
   text-align: center;
   background-color: rgba(0, 0, 0, 0.03);
   border-radius: 8px;
-  padding: 1.5rem;
+  padding: 2rem 1.5rem;
 }
 
 .guitar-shape-guide__image-wrapper {
   width: 100%;
-  max-width: 150px;
-  aspect-ratio: 1 / 2; /* Matches the typical proportion of a guitar */
+  height: 200px; /* Consistent height for images */
   margin-bottom: 1.5rem;
   display: flex;
   justify-content: center;
@@ -91,12 +90,12 @@
 @media screen and (min-width: 1024px) {
   .guitar-shape-guide__grid {
     justify-content: center;
-    overflow-x: visible; /* Disable scroll on desktop */
-    flex-wrap: wrap; /* Wrap items to next line if many */
+    overflow-x: visible;
+    flex-wrap: wrap;
   }
   
   .guitar-shape-guide__item {
-    flex: 0 1 250px; /* Fixed width on desktop */
+    flex: 0 1 250px;
     scroll-snap-align: none;
   }
 }

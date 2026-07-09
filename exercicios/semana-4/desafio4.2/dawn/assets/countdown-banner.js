@@ -5,7 +5,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const targetDateStr = timer.getAttribute("data-target-date");
     if (!targetDateStr) return;
 
-    const targetDate = new Date(targetDateStr).getTime();
+    // Format fix for mobile/Safari compatibility
+    const parsedDateStr = targetDateStr.replace(" ", "T");
+    const targetDate = new Date(parsedDateStr).getTime();
     if (isNaN(targetDate)) return;
 
     const daysEl = timer.querySelector(".js-timer-days");
