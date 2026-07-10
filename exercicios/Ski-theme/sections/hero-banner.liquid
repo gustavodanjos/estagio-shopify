@@ -201,32 +201,39 @@
   ]
 }
 {% endschema %}
-{{ 'hero-banner.css' | asset_url | stylesheet_tag }}
 
 <section
   class="hero-banner"
   style="min-height: {{ section.settings.altura_minima }}px;"
 >
   {%- if section.settings.imagem_fundo -%}
-    {{ section.settings.imagem_fundo | image_url: width: 1920 | image_tag: 
+    {{ section.settings.imagem_fundo | image_url: width: 1920 | preload_tag: as: 'image' }}
+    {% assign ratio = section.settings.imagem_fundo.aspect_ratio | default: 1.0 %}
+    {% assign bg_width = 1920 %}
+    {% assign bg_height = bg_width | divided_by: ratio | round %}
+    {{ section.settings.imagem_fundo | image_url: width: bg_width | image_tag:
+      width: bg_width,
+      height: bg_height,
+      widths: '750, 1070, 1500, 1920',
+      sizes: '100vw',
       class: 'hero-banner__imagem-fundo',
       loading: 'eager',
       fetchpriority: 'high',
-      alt: ''
+      alt: 'Imagem de Fundo'
     }}
   {%- endif -%}
   {% assign overlay_opacity = section.settings.opacidade_overlay | times: 0.01 %}
   <div
     class="hero-banner__overlay"
     style="background-color: {{ section.settings.cor_overlay | color_modify: 'alpha', overlay_opacity }};"
-  > </div>
+  ></div>
   <div
     class="
       hero-banner__conteudo hero-banner__conteudo--{{
       section.settings.alinhamento }}
     "
   >
-    {% for block in section.blocks %}
+    {% for block in section.blocks limit: 6 %}
       {% case block.type %}
         {% when 'heading' %}
           {% assign heading_tag = block.settings.tamanho_titulo %}
@@ -247,7 +254,7 @@
             {{ block.settings.texto_paragrafo }}
           </div>
         {% when 'button' %}
-          <div 
+          <div
             class="hero-banner__bloco-botao hero-banner__bloco-botao--{{ block.settings.alinhamento_botao }}"
             {{ block.shopify_attributes }}
           >
@@ -261,16 +268,29 @@
             </a>
           </div>
         {% when 'image' %}
-          <div 
+          <div
             class="hero-banner__bloco-imagem hero-banner__bloco-imagem--{{ block.settings.alinhamento_imagem }}"
             {{ block.shopify_attributes }}
           >
             {% if block.settings.imagem != blank %}
               {%- capture image_style -%}
-                max-width: min(100%, {{ block.settings.largura_imagem }}px); max-height: {{ block.settings.altura_imagem }}px; width: auto; height: auto; object-fit: contain;
+                loading: "eager";
+                fetchpriority: "high";
+                max-width: min(100%, {{ block.settings.largura_imagem }}px); 
+                max-height: {{ block.settings.altura_imagem }}px; 
+                width: auto; 
+                height: auto; 
+                object-fit: contain;
               {%- endcapture -%}
-              
-              {{ block.settings.imagem | image_url: width: 800 | image_tag: 
+
+              {% assign ratio = block.settings.imagem.aspect_ratio | default: 1.0 %}
+              {% assign img_width = 800 %}
+              {% assign img_height = img_width | divided_by: ratio | round %}
+              {{ block.settings.imagem | image_url: width: img_width | image_tag:
+                width: img_width,
+                height: img_height,
+                widths: '165, 360, 535, 800',
+                sizes: '(min-width: 750px) 50vw, 100vw',
                 class: 'hero-banner__imagem',
                 loading: 'lazy',
                 alt: block.settings.alt_imagem,
@@ -282,3 +302,190 @@
     {% endfor %}
   </div>
 </section>
+
+<style>
+  .hero-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 60px 20px;
+    box-sizing: border-box;
+  }
+
+  .hero-banner__imagem-fundo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+    display: block;
+  }
+
+  .hero-banner__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .hero-banner .hero-banner__conteudo {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-sizing: border-box;
+  }
+
+  /* Desktop alignment*/
+  @media screen and (min-width: 750px) {
+    .hero-banner__conteudo--left {
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .hero-banner__conteudo--center {
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero-banner__conteudo--right {
+      align-items: flex-end;
+      text-align: right;
+    }
+  }
+
+  /* Mobile style*/
+  @media screen and (max-width: 749px) {
+    .hero-banner {
+      text-align: center;
+    }
+    .hero-banner .hero-banner__conteudo {
+      align-items: center;
+      text-align: center;
+    }
+  }
+
+  /* Block heading styles */
+  .hero-banner .hero-banner__heading {
+    margin: 0;
+    font-weight: bold;
+    line-height: 1.2;
+  }
+  .hero-banner .hero-banner__heading.h1 {
+    font-size: 3rem;
+  }
+  .hero-banner .hero-banner__heading.h2 {
+    font-size: 2.5rem;
+  }
+  .hero-banner .hero-banner__heading.h3 {
+    font-size: 2rem;
+  }
+
+  @media screen and (max-width: 749px) {
+    .hero-banner .hero-banner__heading.h1 {
+      font-size: 2.2rem;
+    }
+    .hero-banner .hero-banner__heading.h2 {
+      font-size: 1.8rem;
+    }
+    .hero-banner .hero-banner__heading.h3 {
+      font-size: 1.5rem;
+    }
+  }
+
+  /* Block image wrapper - alinhamento independente */
+  .hero-banner__bloco-imagem {
+    width: 100%;
+    display: flex;
+  }
+  .hero-banner__bloco-imagem--left {
+    justify-content: flex-start;
+  }
+  .hero-banner__bloco-imagem--center {
+    justify-content: center;
+  }
+  .hero-banner__bloco-imagem--right {
+    justify-content: flex-end;
+  }
+
+  .hero-banner__imagem {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+  }
+
+  /* Block button wrapper - alinhamento independente */
+  .hero-banner__bloco-botao {
+    width: 100%;
+    display: flex;
+  }
+
+  .hero-banner__bloco-botao--left {
+    justify-content: flex-start;
+  }
+
+  .hero-banner__bloco-botao--center {
+    justify-content: center;
+  }
+
+  .hero-banner__bloco-botao--right {
+    justify-content: flex-end;
+  }
+
+  /* Paragraph */
+  .hero-banner .hero-banner__text {
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.5;
+  }
+  .hero-banner .hero-banner__text p {
+    margin: 0;
+  }
+
+  /* Button */
+  .hero-banner .hero-banner__button {
+    display: inline-block;
+    padding: 12px 32px;
+    font-size: 1rem;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 4px;
+    transition:
+      background-color 0.3s,
+      color 0.3s,
+      border-color 0.3s;
+    cursor: pointer;
+  }
+
+  .hero-banner .hero-banner__button--primary {
+    background-color: var(--btn-bg, #ffffff);
+    color: var(--btn-text, #000000);
+    border: 2px solid var(--btn-bg, #ffffff);
+  }
+  .hero-banner .hero-banner__button--primary:hover {
+    background-color: transparent;
+    color: var(--btn-bg, #ffffff);
+  }
+
+  .hero-banner .hero-banner__button--secondary {
+    background-color: transparent;
+    color: var(--btn-bg, #ffffff);
+    border: 2px solid var(--btn-bg, #ffffff);
+  }
+  .hero-banner .hero-banner__button--secondary:hover {
+    background-color: var(--btn-bg, #ffffff);
+    color: var(--btn-text, #000000);
+  }
+</style>
