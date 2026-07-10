@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🛍️ Estágio Shopify — Estágio AI/R
+#  Estágio Shopify — Estágio AI/R
 
 **Repositório de exercícios, desafios e atividades práticas do programa de estágio da AI/R**
 
@@ -24,7 +24,7 @@
 - [Sobre o Repositório](#-sobre-o-repositório)
 - [Estrutura do Projeto](#-estrutura-do-projeto)
 - [Semanas e Desafios](#-semanas-e-desafios)
-- [Tema — A Casa do Violão](#-tema--a-casa-do-violão)
+- [Tema - Casa do Violão](#tema---casa-do-violão)
 - [Diretório .agents](#-diretório-agents)
 - [Como Rodar Localmente](#-como-rodar-localmente)
 - [Padrões de Projeto](#-padrões-de-projeto)
@@ -38,12 +38,12 @@ Repositório criado para armazenar os exercícios, desafios e atividades prátic
 
 Ao longo do programa, foram trabalhadas competências como:
 
-- **Fluxo profissional com Git e GitHub** — criação de branches, commits semânticos, Pull Requests e Code Review
-- **Identificação e correção de bugs** — análise crítica de código com e sem auxílio de IA
-- **Uso crítico de ferramentas de IA** — Copilot e assistentes como apoio, não como substituto
-- **Desenvolvimento de temas Shopify** — customização do tema Ski (baseado no Dawn) para uma loja de violões
-- **Criação de sections em Liquid** — uso de filtros, condicionais, loops e snippets reutilizáveis
-- **Performance de tema** — auditoria com Lighthouse e `shopify theme check`, otimização de CLS, LCP e INP
+- **Fluxo profissional com Git e GitHub** - criação de branches, commits semânticos, Pull Requests e Code Review
+- **Identificação e correção de bugs** - análise crítica de código com e sem auxílio de IA
+- **Uso crítico de ferramentas de IA** - Copilot e assistentes como apoio, não como substituto
+- **Desenvolvimento de temas Shopify** - customização do tema Ski (baseado no Dawn) para uma loja de violões
+- **Criação de sections em Liquid** - uso de filtros, condicionais, loops e snippets reutilizáveis
+- **Performance de tema** - auditoria com Lighthouse e `shopify theme check`, otimização de CLS, LCP e INP
 
 ---
 
@@ -60,7 +60,7 @@ estagio-shopify/
 │       └── spec-guitar-shape-guide.md
 │
 ├── exercicios/
-│   ├── Ski-theme/                    # 🎸 Tema principal — A Casa do Violão
+│   ├── Ski-theme/                    # 🎸 Tema principal — Casa do Violão
 │   │   ├── assets/
 │   │   ├── config/
 │   │   ├── layout/
@@ -108,11 +108,9 @@ estagio-shopify/
 
 ---
 
-##  Tema — A Casa do Violão
+##  Tema - Casa do Violão
 
-O tema principal do repositório é o **Ski-theme** (`exercicios/Ski-theme/`), um tema Shopify customizado para a loja fictícia **A Casa do Violão**. Ele integra todas as sections, snippets, metafields e melhorias de performance desenvolvidas ao longo das semanas do programa.
-
-### Desktop
+O tema principal do repositório é o **Ski-theme** (`exercicios/Ski-theme/`), um tema Shopify customizado para a loja fictícia **Casa do Violão**. Ele integra todas as sections, snippets, metafields e melhorias de performance desenvolvidas ao longo das semanas do programa.
 
 #### Página inicial
 
@@ -126,7 +124,7 @@ O tema principal do repositório é o **Ski-theme** (`exercicios/Ski-theme/`), u
 
 > <video src="https://github.com/user-attachments/assets/497c2ec7-5c79-4010-a75e-e1f0c45b2aa2" controls></video>
 
-#### Lighthouse — Relatório de Performance
+#### Lighthouse - Relatório de Performance
 
 > <img width="1866" height="1025" alt="Captura de tela de 2026-07-10 07-54-23" src="https://github.com/user-attachments/assets/fdc2b1cb-9f0d-4561-85f3-60ac8b7ff77a" />
 
@@ -145,7 +143,7 @@ Regras obrigatórias que funcionam como **gate de qualidade** para todo código 
 | `code-liquid-output-safety-guide.md` | Regras de escape, sanitização e output seguro de conteúdo dinâmico em Liquid (prevenção de XSS)    |
 | `code-liquid-performance-guide.md`   | Regras de performance, responsividade e acessibilidade (imagens, CSS, JS, Liquid, Core Web Vitals) |
 
-### `specs/` — Especificações de Sections
+### `specs/` - Especificações de Sections
 
 Documentos de especificação seguindo o formato **Problem → Solution → User Stories → Implementation Decisions**:
 
