@@ -1,0 +1,58 @@
+{%- if product.metafields.custom.formato_do_corpo != blank or product.metafields.custom.sistema_de_captacao != blank or product.metafields.custom.tipo_de_corda != blank -%}
+  <div class="guitar-specs">
+    <h3 class="guitar-specs__title">Especificações Técnicas</h3>
+    <ul class="guitar-specs__list" role="list">
+      {%- if product.metafields.custom.formato_do_corpo != blank -%}
+        <li class="guitar-specs__item">
+          <strong>Formato:</strong> <span>{{ product.metafields.custom.formato_do_corpo | escape }}</span>
+        </li>
+      {%- endif -%}
+      {%- if product.metafields.custom.sistema_de_captacao != blank -%}
+        <li class="guitar-specs__item">
+          <strong>Captação:</strong> <span>{{ product.metafields.custom.sistema_de_captacao | escape }}</span>
+        </li>
+      {%- endif -%}
+      {%- if product.metafields.custom.tipo_de_corda != blank -%}
+        <li class="guitar-specs__item">
+          <strong>Cordas:</strong> <span>{{ product.metafields.custom.tipo_de_corda | escape }}</span>
+        </li>
+      {%- endif -%}
+    </ul>
+  </div>
+
+  <style>
+    .guitar-specs {
+      margin-top: 3rem;
+      margin-bottom: 3rem;
+      padding: 2rem;
+      background-color: rgba(0, 0, 0, 0.02);
+      border-radius: 8px;
+    }
+    .guitar-specs__title {
+      font-size: calc(var(--font-heading-scale) * 1.8rem);
+      margin: 0 0 1.5rem;
+    }
+    .guitar-specs__list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .guitar-specs__item {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      padding-bottom: 0.8rem;
+      font-size: 1.4rem;
+    }
+    .guitar-specs__item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .guitar-specs__item strong {
+      color: rgba(var(--color-foreground), 0.75);
+    }
+  </style>
+{%- endif -%}

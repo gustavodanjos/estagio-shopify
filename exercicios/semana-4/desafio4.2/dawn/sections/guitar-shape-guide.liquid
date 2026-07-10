@@ -1,0 +1,112 @@
+{% schema %}
+{
+  "name": "Guia de formatos",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título da Seção",
+      "default": "Guia de Formatos de Violão"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Cor de Fundo",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "shape",
+      "name": "Formato do violão",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Imagem do formato",
+          "info": "Use uma imagem vertical com fundo transparente (PNG)."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Nome do Formato",
+          "default": "Folk / Dreadnought"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Descrição",
+          "default": "<p>Som encorpado e potente, ideal para bases rítmicas e dedilhados fortes.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Guia de formatos do violão",
+      "blocks": [
+        {
+          "type": "shape",
+          "settings": {
+            "title": "Folk (Dreadnought)",
+            "description": "<p>Timbre encorpado com graves presentes. O formato mais popular.</p>"
+          }
+        },
+        {
+          "type": "shape",
+          "settings": {
+            "title": "Clássico",
+            "description": "<p>Braço mais largo, usa cordas de nylon. Ideal para MPB e música clássica.</p>"
+          }
+        },
+        {
+          "type": "shape",
+          "settings": {
+            "title": "Jumbo",
+            "description": "<p>Caixa de ressonância grande. Produz o som mais alto e com mais graves.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+{{ 'guitar-shape-guide.css' | asset_url | stylesheet_tag }}
+
+<section class="guitar-shape-guide" style="--color-background: {{ section.settings.background_color }};">
+  <div class="page-width">
+    {%- if section.settings.title != blank -%}
+      <h2 class="guitar-shape-guide__title">{{ section.settings.title | escape }}</h2>
+    {%- endif -%}
+
+    <ul class="guitar-shape-guide__grid" role="list">
+      {%- for block in section.blocks -%}
+        <li class="guitar-shape-guide__item" {{ block.shopify_attributes }}>
+          <div class="guitar-shape-guide__image-wrapper">
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 400 | image_tag: 
+                loading: 'lazy', 
+                sizes: '(min-width: 768px) 150px, 80vw',
+                widths: '150, 300, 400',
+                alt: block.settings.image.alt | default: block.settings.title | escape
+              }}
+            {%- else -%}
+              {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </div>
+          
+          {%- if block.settings.title != blank -%}
+            <h3 class="guitar-shape-guide__item-title">{{ block.settings.title | escape }}</h3>
+          {%- endif -%}
+          
+          {%- if block.settings.description != blank -%}
+            <div class="guitar-shape-guide__item-desc">
+              {{ block.settings.description }}
+            </div>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+

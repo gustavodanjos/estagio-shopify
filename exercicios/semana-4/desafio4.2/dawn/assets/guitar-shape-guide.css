@@ -1,0 +1,102 @@
+.guitar-shape-guide {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+  background-color: var(--color-background, #ffffff);
+  overflow: hidden;
+}
+
+.guitar-shape-guide__title {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.guitar-shape-guide__grid {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  gap: 1.5rem;
+  padding-bottom: 2rem;
+  padding-left: 0;
+  margin: 0;
+  list-style: none;
+  -webkit-overflow-scrolling: touch;
+  /* Hide scrollbar for a cleaner look */
+  scrollbar-width: none;
+}
+
+.guitar-shape-guide__grid::-webkit-scrollbar {
+  display: none;
+}
+
+.guitar-shape-guide__item {
+  flex: 0 0 85%; /* Takes up 85% of screen width on mobile */
+  max-width: 320px;
+  scroll-snap-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background-color: rgba(0, 0, 0, 0.03);
+  border-radius: 8px;
+  padding: 2rem 1.5rem;
+}
+
+.guitar-shape-guide__image-wrapper {
+  width: 100%;
+  height: 200px; /* Consistent height for images */
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.guitar-shape-guide__image-wrapper img,
+.guitar-shape-guide__image-wrapper svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.guitar-shape-guide__item-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.guitar-shape-guide__item-desc {
+  font-size: 0.9rem;
+  color: #555;
+  margin: 0;
+}
+
+.guitar-shape-guide__item-desc p {
+  margin: 0;
+}
+
+/* Tablet */
+@media screen and (min-width: 768px) {
+  .guitar-shape-guide {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+  
+  .guitar-shape-guide__item {
+    flex: 0 0 45%;
+  }
+}
+
+/* Desktop */
+@media screen and (min-width: 1024px) {
+  .guitar-shape-guide__grid {
+    justify-content: center;
+    overflow-x: visible; /* Disable scroll on desktop */
+    flex-wrap: wrap; /* Wrap items to next line if many */
+  }
+  
+  .guitar-shape-guide__item {
+    flex: 0 1 250px; /* Fixed width on desktop */
+    scroll-snap-align: none;
+  }
+}
